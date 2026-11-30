@@ -139,7 +139,7 @@ erDiagram
 | requested_at | 손님 신청 시각. 소개 예약 신청 마감(기준 가게 예약일 당일 종료) · 쿠폰 기한 판단 기준 |
 | confirmed_at, visited_at, canceled_at | |
 | pending_start_at, pending_party_size | 변경 신청 중일 때 바꿀 값. 승인되면 반영, 거절 · 자동 거절이면 지움 |
-| deposit_amount, refund_amount | 예약금과 환불액. 자동 취소는 환불 0이지만, 가게 휴업 중 자동 취소되는 예약은 100% 환불(휴업 판단 시점 · 근거는 D 계약, 11-30) |
+| deposit_amount, refund_amount | 예약금과 환불액. 자동 취소는 환불 0이지만, 휴업 중 자동 취소되는 예약(STORE `business_status_changed_at`이 예약 시각 이전인 휴업 · 중단)은 100% 환불(05-policy, 11-30 (2)) |
 | visit_amount | 방문 처리 때 사장님이 넣은 결제 금액(쿠폰 할인 전) |
 | delay_eta | 지연 입력 도착 시간. 비회원 파기 대상 |
 | course_root_id | '다음 코스로 예약하기'로 만든 예약만 기준 가게 예약 id를 가짐(11-23 (5)) |
