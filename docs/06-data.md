@@ -134,12 +134,12 @@ erDiagram
 | id, reservation_no | 예약번호는 비회원 조회에 씀(FR-AUTH-03) |
 | store_id, customer_id | |
 | start_at, party_size | |
-| status | 12-02 정책은 신규·변경 성공 시 `confirmed`, 이후 `visited` 또는 `canceled`. 현재 `requested`는 기존 신규 대기와 변경 대기에 쓰이며, 전환·호환 및 제거 시점은 D28에서 정한다 |
-| cancel_reason | 기존 `customer_canceled`(손님 취소), `store_rejected`(과거 거절·휴업 가게 측 취소), `auto_canceled`(미방문 자동 취소) 이력을 보존한다. 사장님 직접 취소는 가게 측 사유·처리 이력을 남기며 코드·저장 방식은 D28에서 정한다. 미방문 예약의 늦은 방문 처리 시 기존 취소 사유를 지운다 |
+| status | 신규·변경 성공 시 `confirmed`, 이후 `visited` 또는 `canceled`. 기존 `requested` 중 신규 대기는 `canceled`, 변경 대기는 원래 `confirmed`로 정리한다. 기존 데이터와 소비처 전환을 검증한 후 `requested` 등 불필요해진 상태를 제거한다 |
+| cancel_reason | 기존 `customer_canceled`(손님 취소), `store_rejected`(과거 거절·휴업 가게 측 취소), `auto_canceled`(미방문 자동 취소) 이력을 보존한다. 사장님 직접 취소는 가게 측 취소로 분류하고 입력 사유·처리 이력·시각을 남긴다. 사유 코드와 저장·알림 매핑은 D28 구현에서 정한다. 미방문 예약의 늦은 방문 처리 시 기존 취소 사유를 지운다 |
 | requested_at | 손님 신청 시각. 소개 예약 신청 마감(기준 가게 예약일 당일 종료) · 쿠폰 기한 판단 기준 |
 | confirmed_at, visited_at, canceled_at | 신규 확정 시각과 방문·취소 시각. 즉시 변경 후 확정 시각의 계약은 기존 데이터·호출자와 대조해 D28 구현 PR에서 명시한다 |
-| pending_start_at, pending_party_size | 기존 변경 대기 값. 신규 즉시 변경에서는 대기 값을 만들지 않는다. 기존 행과 응답 호환을 확인한 뒤 제거 또는 유지 시점을 정한다 |
-| deposit_amount, refund_amount | 예약금과 환불액. 자동 취소는 환불 0이지만, 휴업 중 자동 취소되는 예약(STORE `business_status_changed_at`이 예약 시각 이전인 휴업 · 중단)은 가게 측 취소로 남기고 100% 환불(05-policy, 11-30 (2), 12-01). 이 예약은 미처리 신고 · 늦은 방문 처리 대상이 아니다(12-01 (2)) |
+| pending_start_at, pending_party_size | 전환 전 변경 대기의 목표 일시·인원. 종료 시 대기 값을 정리하고 원래 확정 예약을 보존한다. 즉시 변경에서는 대기 값을 만들지 않고 소비처 전환 후 불필요해진 필드를 정리한다 |
+| deposit_amount, refund_amount | 예약금과 환불액. 사장님 직접 취소는 시작 전 미방문 확정 예약의 예약금을 100% 환불한다. 신규 대기 정리의 취소에는 기존 가게 측 환불 정책을 사용한다. 예약·거래·방문·취소·정산 이력을 보존한다. 자동 취소는 환불 0이지만, 휴업 중 자동 취소되는 예약(STORE `business_status_changed_at`이 예약 시각 이전인 휴업 · 중단)은 가게 측 취소로 남기고 100% 환불(05-policy, 11-30 (2), 12-01). 이 예약은 미처리 신고 · 늦은 방문 처리 대상이 아니다(12-01 (2)) |
 | settlement_month | 정산 귀속 월(Asia/Seoul의 YYYY-MM), NULL 허용(D26). 신청·확정의 NULL은 조회 시 예약 시작 월을 사용한다. 수수료가 있으면 수수료 정산 월, 늦은 방문·방문 없이 취소한 예약은 해당 예약의 시작 월, 그 밖의 방문은 방문 처리 월을 사용한다. D28은 즉시 변경·취소에서도 이 계약을 유지한다 |
 | visit_amount | 방문 처리 때 사장님이 넣은 결제 금액(쿠폰 할인 전) |
 | delay_eta | 지연 입력 도착 시간. 비회원 파기 대상 |
@@ -324,7 +324,7 @@ erDiagram
 | 필드 | 설명 |
 | --- | --- |
 | id, recipient_type, recipient_id | 회원 계정, 사장님 계정, 또는 비회원 예약(비회원 예약 조회에서 봄) |
-| type, payload, created_at, read_at | 새 확정 예약 · 변경 완료 · 취소(기존 대기 이벤트의 호환은 D28), 리마인드, 지연 입력, 다음 가게 추천, 쿠폰 상태, 방문 금액 · 상인회 쿠폰 행사(11-25 (5)), 신고 판정 결과 · 조치 완료(`visit_report_updated`, 회원, 11-30) 등 |
+| type, payload, created_at, read_at | 새 확정 예약 · 변경 완료 · 취소(사장님 직접 취소는 사유를 손님에게 안내. DTO와 기존 이벤트 호환은 D28), 리마인드, 지연 입력, 다음 가게 추천, 쿠폰 상태, 방문 금액 · 상인회 쿠폰 행사(11-25 (5)), 신고 판정 결과 · 조치 완료(`visit_report_updated`, 회원, 11-30) 등 |
 
 **SETTING (설정값)** — NFR-04
 
