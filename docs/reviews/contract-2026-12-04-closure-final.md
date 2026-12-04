@@ -283,11 +283,11 @@ C가 제시한 후보 `coupon_application(coupon_id, reservation_id, applied_at,
 - `applied` = 적용 이력이 1건 이상인 **고유 쿠폰 수**(`COUNT(DISTINCT coupon_id)`). 쿠폰 A가 예약 1 → 복원 → 예약 2에 적용되면 이력 2건, `applied` 1.
 - `appliedVisited`·`used`·`expired`·`downloads`의 뜻은 유지하고, 이력 JOIN 때문에 쿠폰이 두 번 세지지 않게 한다.
 - 할인·정산은 기존 `referral_fee.coupon_discount` 등을 쓰고 새 정산 이력을 만들지 않는다.
-- C21 #99는 종료 이슈다. 다시 열지 않고 E32 이슈의 C 체크리스트로 추적한다. C가 별도 이슈를 원하면 기존 「후속」 이슈 관례(예: #401 C7 후속 2)를 따른다.
+- C21 #99는 종료 이슈다. 다시 열지 않고 E32 [#534](https://github.com/Leave-421/alley-crm/issues/534)의 「C21 지표 후속」 체크리스트로 추적한다. C가 별도 이슈를 원하면 기존 「후속」 이슈 관례(예: #401 C7 후속 2)를 따른다.
 
 ### 8-5. 담당
 
-E32 — E: 구조·마이그레이션·백필·신규 기록·해제·재사용·중복 방지·테스트. E28 — E: 사유별 상태와 복원 판단. D30 — D: 취소·환불·기금·트랜잭션. C21 후속 — C. 통합 테스트 — C·D·E. **인수 조건**: FR-CPN-07 #11 · #12, FR-CPN-14 #7, FR-ANL-09 #2.
+개발 이슈 [#534](https://github.com/Leave-421/alley-crm/issues/534). E32 — E: 구조·마이그레이션·백필·신규 기록·해제·재사용·중복 방지·테스트. E28 — E: 사유별 상태와 복원 판단. D30 — D: 취소·환불·기금·트랜잭션. C21 후속 — C. 통합 테스트 — C·D·E. **인수 조건**: FR-CPN-07 #11 · #12, FR-CPN-14 #7, FR-ANL-09 #2.
 
 ## 9. 동시성·잠금 공통 계약
 
