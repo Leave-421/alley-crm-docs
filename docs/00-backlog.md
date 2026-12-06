@@ -47,7 +47,7 @@ A는 #493의 기존 담당을 유지하고 G-01·02·03·05·13 등의 손님 �
 | ID | 범위 | 관련 화면·요구사항 | 선행 |
 | --- | --- | --- | --- |
 | [A36 #561](https://github.com/Leave-421/alley-crm/issues/561) | 지도 정식 제안 연동 | G-01·03, FR-CRS-01·02·07, FR-RSV-11, FR-STL-01, FR-ANL-06 | 머지된 #554·#555·#557·#559 기준. E의 기존 API 연동 계약 후 E33 병렬 검증 |
-| [A37 #558](https://github.com/Leave-421/alley-crm/issues/558) | 추천 이동의 앱 내부 이전 가게 복귀. 현재 이슈와 PR은 한 단계 | G-01, FR-MAP-01 #7 | #554·#555·#557 뒤 #559 한 단계까지 머지. 최신 통합 화면 확인. 다단계·추천 상태 복원은 A와 범위 조율 후 |
+| [A37 #558](https://github.com/Leave-421/alley-crm/issues/558) · [후속 #570](https://github.com/Leave-421/alley-crm/issues/570) | 같은 골목과 다른 골목에서 추천으로 이동한 가게를 앱 안에서 역순으로 다시 본다. 복귀 시 추천을 재조회한다. | G-01, FR-MAP-01 #7 | [#559](https://github.com/Leave-421/alley-crm/pull/559)의 한 단계 복귀에 [#571](https://github.com/Leave-421/alley-crm/pull/571)의 다단계 복귀가 머지됐다. 두 이슈는 A37 한 항목으로 집계한다. [후속 확정](reviews/decision-meeting-2026-12-06-final-scope.md#a37-후속-확정) |
 | [B34 #562](https://github.com/Leave-421/alley-crm/issues/562) | 내 예약 날짜·방문 처리 대기·시각 갱신, 길찾기 회귀 | G-04·06·07, FR-RSV-02·10·12, FR-MAP-08 | B32 인수, #555 G-04 취소·환불 및 #557 도보 문구 변경 인수 |
 | [B35 #563](https://github.com/Leave-421/alley-crm/issues/563) | 내 예약의 예약·추천 가게 상세 진입 | G-04, FR-STO-02, FR-CRS-01·10, FR-RSV-12 | B34와 A의 공지·대표 메뉴 읽기 컴포넌트 계약 |
 | [E33 #560](https://github.com/Leave-421/alley-crm/issues/560) | 지도 정식 제안·기록 분리·소개·분석·수수료 검증 및 최소 보완 | FR-CRS-01·02, FR-RSV-11, FR-STL-01·02, FR-ANL-06·08 | 즉시 검증. 기존 API 계약을 A·B에 전달한 뒤 구현과 병렬. 의미 변경만 영향 담당 협의 |
