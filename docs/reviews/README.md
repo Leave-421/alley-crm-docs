@@ -1,5 +1,7 @@
 # 결정 회의 · 점검 기록
 
+[12-06 마지막 기능 개발 범위와 일정](decision-meeting-2026-12-06-final-scope.md)은 사용자가 선택한 일곱 가지 정책, 일정, E 중심 분담과 A·B 구현 경계를 기록한다.
+
 파일 이름: `decision-meeting-YYYY-MM-DD.md` (결정), `consistency-YYYY-MM-DD.md` (문서 정합성 점검).
 날짜가 늦은 결정이 우선한다. 기록은 고치지 않고 새 파일로 덧붙인다.
 
